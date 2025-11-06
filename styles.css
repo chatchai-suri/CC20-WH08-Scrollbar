@@ -14,12 +14,14 @@ ul {
 body {
     min-height: 100vh; /* ยึดความสูงเต็มหน้าจอ */
     overflow: hidden; /* สำคัญ: ปิดการ scroll ของหน้าหลัก */
+    height: 100vh; /* Add explicit height */
 }
 
 .main-wrapper {
   display: flex;
   flex-direction: column;
-  height: 100%; /* ยึดความสูงเต็ม Body */
+  /* height: 100%; ยึดความสูงเต็ม Body */
+  height: 100vh; /* Change from 100% to 100vh */
 }
 
 /* 2. HEADER: Fixed */
@@ -40,7 +42,9 @@ header {
 main {
   display: flex;
   flex: 1; /* ขยายเต็มพื้นที่ความสูงที่เหลือ */
-  margin-top: 56px;  /* ผลักเนื้อหาลงมา */
+  /* margin-top: 56px;  ผลักเนื้อหาลงมา */
+    /* Add explicit height calculation */
+  height: calc(100vh - 56px);
   /* min-height: 0; (ยังคงจำเป็น) */
   min-height: 0;
 }
