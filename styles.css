@@ -1,0 +1,94 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* 1. BODY: ป้องกันการ Scroll ของหน้าหลัก */
+body {
+    min-height: 100vh; /* ยึดความสูงเต็มหน้าจอ */
+    overflow: hidden; /* สำคัญ: ปิดการ scroll ของหน้าหลัก */
+}
+
+.main-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* ยึดความสูงเต็ม Body */
+}
+
+/* 2. HEADER: Fixed */
+header {
+  border: 1px solid;
+  background-color: salmon;
+  height: 56px;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  padding: 16px;
+  color: white;
+}
+
+/* 3. MAIN: พื้นที่เนื้อหาหลัก */
+main {
+  display: flex;
+  flex: 1; /* ขยายเต็มพื้นที่ความสูงที่เหลือ */
+  margin-top: 56px;  /* ผลักเนื้อหาลงมา */
+  /* min-height: 0; (ยังคงจำเป็น) */
+  min-height: 0;
+}
+
+/* 4. COLUMNS: Left, Middle, Right */
+.left,
+.middle,
+.right {
+  flex-basis: 200px; 
+  flex-shrink: 0; 
+  flex-grow: 0; 
+  background-color: skyblue;
+  
+  /* === การตั้งค่า Scroll ที่ถูกต้อง === */
+  overflow-y: auto; 
+  /* สำคัญ: กำหนดความสูงให้เต็มพื้นที่ Content Row ที่เหลือ (Flex: 1) */
+  /* ใน Flexbox เมื่อ Flex Container มี height/max-height, Flex Items ที่มี overflow: auto จะทำงาน */
+  height: 100%; 
+}
+
+.middle {
+  flex-grow: 1; 
+  flex-basis: auto;
+  background-color: khaki;
+}
+
+/* สไตล์ขอบและ Padding (เหมือนเดิม) */
+.left {
+  border-right: 1px solid black;
+}
+.right {
+  border-left: 1px solid black;
+}
+
+.left li,
+.right li {
+  padding: 16px;
+  border-bottom: 1px solid black;
+}
+
+.middle li {
+  padding: 32px;
+  border-bottom: 1px solid black;
+}
+
+/* ลบขอบล่างของ item สุดท้าย */
+.left li:last-child, 
+.right li:last-child, 
+.middle li:last-child {
+  border-bottom: none;
+}
